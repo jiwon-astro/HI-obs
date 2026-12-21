@@ -27,3 +27,10 @@ data/log/**
 # keep default catalogs
 !data/catalog/
 !data/catalog/**
+# 2027 winter school (TTRT): keep demo data and reference tables; ignore student outputs
+!winter2027/demo_data/
+!winter2027/demo_data/**
+!winter2027/reference_rotation_curve_eilers2019.csv
+winter2027/calibrated/
+winter2027/observations/
+winter2027/tools/_run_nb.py

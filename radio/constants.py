@@ -9,10 +9,10 @@ f0 = 1420.40575177 # rest frame frequency of HI [MHz]
 c  = 299792.458    # lightspeed [km/s]
 
 # Telescope
-BEAM_SIZE = 20.0 # HPBW of the beam [deg]
+BEAM_SIZE = 40.0 # HPBW of the TTRT horn [deg] (approximate: measure it with the Sun, winter2027/05_beam_sun_scan.ipynb)
 
-# Location (NYSC, Goheung)
-obs_lat_s, obs_lon_s = "36d22m10s", "127d21m51s"
+# Location (NYSC, Goheung) -- approximate; replace with a GPS reading on site
+obs_lat_s, obs_lon_s = "34d33m00s", "127d27m00s"
 obs_height = 50 # [m]
 obs_lat, obs_lon = Angle(obs_lat_s), Angle(obs_lon_s)
 observatory = EarthLocation.from_geodetic(lat=obs_lat, lon=obs_lon, height=obs_height)
