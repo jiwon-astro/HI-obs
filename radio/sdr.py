@@ -1,6 +1,6 @@
 import numpy as np
 from rtlsdr import RtlSdr
-from tqdm.notebook import tqdm
+from tqdm.auto import tqdm
 from astropy.stats import sigma_clipped_stats
 
 from .constants import N_SIG, N_DAQ, N_FFT, fs_def, fc_def, gain_def, observatory

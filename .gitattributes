@@ -1,0 +1,11 @@
+# files left out of the student zip (git archive / GitHub "Download ZIP")
+/README.md export-ignore
+/RadioLab.ipynb export-ignore
+/TTRT_26KAO_WinterSchool.ipynb export-ignore
+/data export-ignore
+/requirements.txt export-ignore
+/.gitignore export-ignore
+/.gitattributes export-ignore
+.ipynb_checkpoints export-ignore
+__pycache__ export-ignore
+*.pyc export-ignore

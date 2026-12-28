@@ -1,79 +1,107 @@
 # Python 환경 준비 (2027 겨울학교 TTRT 프로젝트)
 
 **겨울학교 전에 집에서** 1–4단계를 끝내고, `00_setup_check.ipynb`의 모든 셀이 실행되는지 확인해 오세요.
-5단계(SDR 드라이버)는 관측용 노트북에만 필요하며 현장에서 조교와 함께 합니다.
+5단계(SDR 연결)는 관측에 쓰는 노트북 컴퓨터에만 필요하며 현장에서 조교와 함께 합니다.
+화면이 있는 안내는 `TTRT_Python_setup.pdf`를 보세요. 내용은 이 문서와 같습니다.
 
-필요한 것: 노트북 컴퓨터 (Windows 10/11 또는 macOS), 인터넷, 저장 공간 3 GB.
+필요한 것: 노트북 컴퓨터 (Windows 10/11 또는 macOS 13 이상), 인터넷, 저장 공간 2 GB.
+Python이나 Anaconda가 이미 있어도 그대로 따라 하면 됩니다.
 
 ---
 
-## 1. Miniforge 설치 (Python + 패키지 관리자)
+## 1. uv 설치
 
-이미 Anaconda나 Miniconda가 있으면 그것을 써도 됩니다. 2단계로 건너뛰세요.
+[uv](https://docs.astral.sh/uv/)는 Python과 패키지를 함께 설치해 주는 프로그램입니다. Python을 따로 설치하지 않아도 됩니다.
 
-- 다운로드: <https://github.com/conda-forge/miniforge> → *Download* 표에서 내 운영체제에 맞는 설치 파일
-  - Windows: `Miniforge3-Windows-x86_64.exe`
-  - macOS (M1–M4): `Miniforge3-MacOSX-arm64.sh`, macOS (Intel): `Miniforge3-MacOSX-x86_64.sh`
-- Windows: 설치 파일을 실행하고 기본값으로 설치. 설치 후 시작 메뉴에서 **Miniforge Prompt**를 연다.
-- macOS: 터미널에서
-  ```bash
-  bash ~/Downloads/Miniforge3-MacOSX-arm64.sh     # 질문에는 모두 yes
-  ```
-  터미널을 닫았다가 다시 연다.
+터미널을 엽니다. Windows는 Windows 키를 누르고 `powershell`을 입력해 **Windows PowerShell**을, macOS는 ⌘ + Space를 누르고 **터미널**을 엽니다.
+내 컴퓨터에 맞는 명령 하나를 붙여 넣고 Enter를 누릅니다.
 
-확인: `conda --version` 을 입력해 버전이 나오면 성공.
+Windows:
 
-## 2. 프로젝트 환경 만들기
-
-Miniforge Prompt(Windows) 또는 터미널(macOS)에서 한 줄씩:
-
-```bash
-conda create -n ttrt python=3.11 numpy scipy matplotlib astropy jupyterlab tqdm git -y
-conda activate ttrt
-pip install "pyrtlsdr[lib]"
+```powershell
+powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
 ```
 
-- `conda activate ttrt` 는 **창을 새로 열 때마다** 해야 한다. 프롬프트 앞에 `(ttrt)` 가 보이면 된다.
-- `pyrtlsdr[lib]` 는 SDR을 다루는 라이브러리(librtlsdr)까지 같이 설치한다.
-
-## 3. 코드 받기
+macOS:
 
 ```bash
-cd 원하는_폴더            # 예: cd Documents
-git clone -b winter2027 https://github.com/jiwon-astro/HI-obs.git
-cd HI-obs
-pip install -e .
+curl -LsSf https://astral.sh/uv/install.sh | sh
 ```
 
-git이 어려우면 조교가 나눠 주는 zip 파일을 풀고, 그 폴더에서 `pip install -e .` 만 실행해도 된다.
+확인: 터미널 창을 **닫고 새로 연 뒤** `uv --version`을 입력해 버전이 나오면 성공.
+
+## 2. 폴더와 패키지 준비
+
+한 줄씩 입력합니다 (Windows와 macOS 공통).
+
+```bash
+uv init ttrt --no-package --python 3.13
+cd ttrt
+uv add numpy scipy matplotlib astropy jupyterlab
+```
+
+- 세 번째 명령이 Python 3.13과 패키지를 `ttrt` 폴더 안에 준비한다. 인터넷 속도에 따라 1–10분 걸린다.
+- 폴더 위치: Windows는 `C:\Users\이름\ttrt`, macOS는 `/Users/이름/ttrt`.
+
+## 3. 코드 넣기
+
+조교가 나눠 주는 `HI-obs.zip`을 `ttrt` 폴더로 옮기고 압축을 풉니다 (Windows: 마우스 오른쪽 클릭 → *압축 풀기*, macOS: 더블 클릭).
+아래처럼 `HI-obs` 폴더 바로 안에 `radio`와 `winter2027`이 보여야 합니다.
+
+```
+ttrt/
+  pyproject.toml
+  HI-obs/
+    radio/
+    winter2027/
+```
 
 ## 4. 실행 확인
 
+`ttrt` 폴더에서 실행합니다.
+
 ```bash
-cd winter2027
-jupyter lab
+uv run jupyter lab
 ```
 
-브라우저가 열리면 `00_setup_check.ipynb` 를 열고 위에서부터 **Shift + Enter** 로 실행한다.
-마지막에 스펙트럼 그림(회색 선과 빨간 선)이 나오면 준비 완료. 이어서 `02_calibration.ipynb` 도 끝까지 실행해 보자 (데모 데이터 사용).
+브라우저가 열리면 왼쪽 목록에서 `HI-obs` → `winter2027` → `00_setup_check.ipynb`를 열고 위에서부터 **Shift + Enter**로 실행한다.
+스펙트럼 그림이 나오면 준비 완료. 이어서 `02_calibration.ipynb`도 끝까지 실행해 보자 (예시 자료 사용).
 
-## 5. SDR 드라이버 (관측용 노트북만, 현장에서)
+**다시 시작할 때**는 터미널을 새로 열고 두 줄만 입력한다. 설치는 다시 하지 않아도 된다.
+
+```bash
+cd ttrt
+uv run jupyter lab
+```
+
+## 5. SDR 연결 (관측용 노트북 컴퓨터만, 현장에서)
+
+`01_observation.ipynb`를 쓰려면 관측용 패키지가 더 필요하다. `ttrt` 폴더에서 한 줄씩 입력한다.
+
+```bash
+uv add "pyrtlsdr[lib]" tqdm
+uv add ./HI-obs
+```
 
 TTRT의 SDR(RTL-SDR)을 USB에 꽂은 뒤:
 
 - **Windows**: Zadig (<https://zadig.akeo.ie/>) 실행 → *Options → List All Devices* →
   `Bulk-In, Interface (Interface 0)` 선택 → 드라이버를 **WinUSB**로 하고 *Replace Driver*.
+  키보드나 마우스 같은 다른 장치를 고르지 않는다.
 - **macOS**: 별도 드라이버 없음. 오류가 나면 `brew install librtlsdr` (Homebrew 필요).
 
-확인: `00_setup_check.ipynb` 의 마지막 셀에서 `CHECK_SDR = True` 로 바꿔 실행 → `SDR 연결됨` 이 나오면 된다.
+확인: `00_setup_check.ipynb`의 마지막 셀을 실행 → `SDR 연결됨`이 나오면 된다.
 
 ## 자주 생기는 문제
 
 | 증상 | 해결 |
 |---|---|
-| `conda: command not found` | 1단계 뒤 터미널을 다시 열었는지 확인. Windows는 일반 cmd가 아니라 **Miniforge Prompt**에서 |
-| `No module named 'ttrt'` | 노트북을 `winter2027` 폴더 안에서 열었는지 확인 |
-| `No module named 'radio'` | `HI-obs` 폴더에서 `pip install -e .` 를 했는지 확인 |
-| 그림의 한글이 □로 보임 | 무시해도 된다 (노트북은 Malgun Gothic, AppleGothic, NanumGothic 중 있는 글꼴을 자동으로 쓴다) |
+| `uv`를 찾을 수 없다고 나온다 | 터미널 창을 모두 닫고 새로 연다. 그래도 같으면 1단계를 다시 한다 |
+| 브라우저가 열리지 않는다 | 터미널에 나온 `http://localhost:8888/lab?token=...` 주소를 복사해 브라우저에 붙여 넣는다 |
+| `already initialized` 오류 | 폴더가 이미 있는 것이다. `cd ttrt`부터 이어서 한다 |
+| `No module named 'numpy'` 등 | `ttrt` 폴더에서 `uv run jupyter lab`으로 실행했는지 확인 |
+| `No module named 'ttrt'` | 노트북을 `HI-obs/winter2027` 폴더 안에서 열었는지 확인 |
+| `No module named 'radio'`, `'rtlsdr'` | 5단계의 `uv add` 두 줄을 했는지 확인. 한 뒤에는 *Kernel → Restart Kernel* |
 | SDR을 못 찾음 | USB를 다른 포트에 꽂기, Zadig 드라이버 다시 설치, 다른 프로그램(SDR#, TTRT 앱)이 SDR을 쓰고 있지 않은지 확인 |
-| `SSLError` 가 나며 설치 실패 | 학교/기관 네트워크 문제일 수 있다. 휴대폰 핫스팟으로 다시 시도 |
+| 설치 중 다운로드 실패, `SSLError` | 학교나 기관 네트워크 문제일 수 있다. 휴대폰 핫스팟으로 다시 시도 |
+| Snapdragon 노트북 (Windows ARM) | 일부 패키지가 설치되지 않는다. [Google Colab](https://colab.research.google.com)을 쓴다 |
