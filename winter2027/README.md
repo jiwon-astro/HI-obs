@@ -1,6 +1,6 @@
-# 2027 KAO 겨울학교: TTRT 관측 코드
+# Table-top Radio Telescope - 2027 KAO Winter School
 
-TTRT로 21 cm 스펙트럼을 얻고 교정하는 기본 코드다. 설치는 [`SETUP.md`](SETUP.md)를 본다.
+이 코드는 Table-top Radio Telescope (TTRT) 를 활용한 우리 은하 중성수소 21 cm 방출선을 관측하고 분석하는데 사용한다.
 
 | 노트북 | 내용 |
 |---|---|
@@ -9,22 +9,10 @@ TTRT로 21 cm 스펙트럼을 얻고 교정하는 기본 코드다. 설치는 [`
 | `02_calibration.ipynb` | 자료 읽기와 그리기, Y-factor 교정, LSR 속도, 결과 저장 |
 
 주제 A와 B의 분석 코드는 들어 있지 않다. `02_calibration.ipynb`가 저장한 스펙트럼에서 시작해 조별로 작성한다.
-
-```
-winter2027/
-  ttrt.py                        기본 함수 (읽기, 교정, 속도, 관측 계획)
-  example_data/                  예시 스펙트럼과 관측 기록
-  observations/조 이름/data/     관측한 스펙트럼 (01이 만든다)
-  observations/조 이름/data/log/ 관측 기록 (01이 만든다)
-  calibrated/                    교정한 스펙트럼 (02가 만든다)
-```
-
-`HI-obs/radio`는 SDR로 스펙트럼을 얻고 관측 기록을 쓰는 패키지다. 01 노트북이 이 패키지를 쓴다.
+`HI-obs/radio`는 SDR로 스펙트럼을 얻고 관측 log를 쓰는 패키지다. (관심 있는 사람은 해당 코드를 사용해도 좋다.)
 
 ## 파일 형식
 
-- 스펙트럼: `frequency` [Hz], `power` (임의 단위). 탭으로 구분한 CSV 파일이다. `ttrt.read_power`는 주파수를 MHz로 바꾸어 돌려준다.
-- 관측 기록 `log_날짜.csv`: 시각(UT), 종류(`sky`, `gnd`), 고도와 방위각, 은하 좌표, 파일 이름. 탭으로 구분한다.
-- 교정한 스펙트럼: `v_lsr` [km/s], `T_A` [K]. 쉼표로 구분한다.
-
-제출물과 채점 기준은 강의자료를 따른다.
+- 스펙트럼: `frequency` [Hz], `power` (arbitrary units). `ttrt.read_power`는 주파수를 MHz로 바꾸어 돌려준다.
+- 관측 log `log_날짜.csv`: 시각(UT), 종류(`sky`, `gnd`), 고도와 방위각, 은하 좌표, 파일 이름.
+- Calibrated 스펙트럼: `v_lsr` [km/s], `T_A` [K].
